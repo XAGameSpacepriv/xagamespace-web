@@ -8,14 +8,14 @@ button{margin:14px 8px 0 0;padding:12px 20px;border:0;border-radius:30px;font:in
 <label>Token GitHub (tidak disimpan)<input id="tk" type="password" autocomplete="off"></label><button id="load">Masuk & muat data</button></fieldset>
 <div id="form" hidden>
 <label>Versi<input id="versi"></label><label>Link unduh APK (https://)<input id="linkUnduh"></label><label>Link saluran WhatsApp<input id="linkSaluran"></label>
-<label>Nomor WA admin (62...)<input id="wa" inputmode="numeric"></label><label>Akun TikTok<input id="tiktok"></label><label>Link VIP Free (https://)<input id="linkVipFree"></label>
+<label>Nomor WA admin (62...)<input id="wa" inputmode="numeric"></label><label>Akun TikTok<input id="tiktok"></label><label>Link VIP Free (https://)<input id="linkVipFree"></label><label>Teks VIP Free<textarea id="teksVipFree"></textarea></label>
 <label>Fitur gratis (satu per baris)<textarea id="fiturGratis"></textarea></label><label>Fitur VIP (satu per baris)<textarea id="fiturVip"></textarea></label>
 <label>Penjelasan fitur: ikon | judul | penjelasan | VIP<textarea id="fitur" style="min-height:220px"></textarea></label>
 <fieldset><legend>Screenshot aplikasi (yang pertama tampil paling atas)</legend><div id="gm"></div>
 <label>Tambah screenshot<input id="file" type="file" accept="image/png,image/jpeg,image/webp" multiple></label></fieldset>
 <button id="save">Simpan ke web</button></div><div id="st" role="status"></div>
 <script>
-const $=i=>document.getElementById(i),say=t=>$('st').textContent=t,text=['versi','linkUnduh','linkSaluran','wa','tiktok','linkVipFree'];
+const $=i=>document.getElementById(i),say=t=>$('st').textContent=t,text=['versi','linkUnduh','linkSaluran','wa','tiktok','linkVipFree','teksVipFree'];
 let cfg={},sha='',shots=[];
 const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode(...u8.subarray(i,i+32768));return btoa(s)};
 const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
