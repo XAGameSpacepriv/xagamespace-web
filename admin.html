@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Admin XaGameSpace</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#0a0f1f;color:#fff;max-width:640px;margin:0 auto;padding:18px}h1{color:#3ce6ff}label{display:block;margin-top:12px;font-size:14px;color:#c9dcff}
+input,textarea{width:100%;padding:11px;margin-top:4px;border-radius:10px;border:1px solid #3ce6ff55;background:#141a33;color:#fff;font:inherit}textarea{min-height:110px}
+button{margin:14px 8px 0 0;padding:12px 20px;border:0;border-radius:30px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff3d6e,#ff7a1a)}button:disabled{opacity:.4}fieldset{margin-top:18px;border:1px solid #3ce6ff33;border-radius:14px}.it{display:flex;gap:8px;align-items:center;margin-top:8px}.it img{width:90px;border-radius:6px}.it button{margin:0;padding:6px 12px}#st{margin-top:14px;white-space:pre-wrap;color:#ffd36b;position:sticky;bottom:0;background:#0a0f1f;padding:8px 0}</style></head><body>
+<h1>Admin XaGameSpace</h1>
+<fieldset><legend>Masuk GitHub</legend>
+<label>Pemilik repo (username)<input id="own" autocomplete="off"></label><label>Nama repo<input id="rep"></label><label>Branch<input id="br" value="main"></label>
+<label>Token GitHub (tidak disimpan)<input id="tk" type="password" autocomplete="off"></label><button id="load">Masuk & muat data</button></fieldset>
+<div id="form" hidden>
+<label>Versi<input id="versi"></label><label>Link unduh APK (https://)<input id="linkUnduh"></label><label>Link saluran WhatsApp<input id="linkSaluran"></label>
+<label>Nomor WA admin (62...)<input id="wa" inputmode="numeric"></label><label>Akun TikTok<input id="tiktok"></label><label>Link VIP Free (https://)<input id="linkVipFree"></label>
+<label>Fitur gratis (satu per baris)<textarea id="fiturGratis"></textarea></label><label>Fitur VIP (satu per baris)<textarea id="fiturVip"></textarea></label>
+<label>Penjelasan fitur: ikon | judul | penjelasan | VIP<textarea id="fitur" style="min-height:220px"></textarea></label>
+<fieldset><legend>Screenshot aplikasi (yang pertama tampil paling atas)</legend><div id="gm"></div>
+<label>Tambah screenshot<input id="file" type="file" accept="image/png,image/jpeg,image/webp" multiple></label></fieldset>
+<button id="save">Simpan ke web</button></div><div id="st" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),say=t=>$('st').textContent=t,text=['versi','linkUnduh','linkSaluran','wa','tiktok','linkVipFree'];
+let cfg={},sha='',shots=[];
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode(...u8.subarray(i,i+32768));return btoa(s)};
+const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+async function api(path,opt={}){
+  const u=`https://api.github.com/repos/${$('own').value.trim()}/${$('rep').value.trim()}/contents/${path}`+(opt.method?'':`?ref=${encodeURIComponent($('br').value.trim())}&t=${Date.now()}`);
+  const r=await fetch(u,{...opt,headers:{Authorization:'Bearer '+$('tk').value.trim(),Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw new Error(r.status===401?'Token salah atau kedaluwarsa':r.status===404?'Repo/file tidak ditemukan, atau token tidak punya akses':r.status===409?'Data berubah di GitHub, muat ulang dulu':'GitHub menolak ('+r.status+')');
+  return r.json()}
+const put=(path,content,extra={})=>api(path,{method:'PUT',body:JSON.stringify({message:'admin: ubah '+path,branch:$('br').value.trim(),content,...extra})});
+function paint(){$('gm').replaceChildren(...shots.map((g,i)=>{const d=document.createElement('div');d.className='it';
+  const im=document.createElement('img');im.src=g.data?URL.createObjectURL(g.data):g.src;
+  const k=document.createElement('input');k.value=g.ket||'';k.placeholder='Keterangan';k.oninput=()=>g.ket=k.value;
+  const x=document.createElement('button');x.textContent='✕';x.onclick=()=>{shots.splice(i,1);paint()};d.append(im,k,x);return d}))}
+$('load').onclick=async()=>{try{say('Memuat…');const f=await api('config.json');sha=f.sha;
+  cfg=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+  text.forEach(k=>$(k).value=cfg[k]||'');$('fiturGratis').value=(cfg.fiturGratis||[]).join('\n');$('fiturVip').value=(cfg.fiturVip||[]).join('\n');
+  $('fitur').value=(cfg.fitur||[]).map(f=>[f.ikon,f.judul,f.isi,f.vip?'VIP':''].join(' | ')).join('\n');
+  shots=(cfg.gambar||[]).map(g=>({...g}));paint();$('form').hidden=false;say('Data dimuat.')}catch(e){say('✗ '+e.message)}};
+$('file').onchange=()=>{for(const f of $('file').files){if(f.size>900000){say('✗ '+f.name+' lebih dari 900 KB, kecilkan dulu');continue}shots.push({data:f,ket:''})}$('file').value='';paint()};
+$('save').onclick=async()=>{try{
+  if(!/^https:\/\/\S+$/.test($('linkUnduh').value.trim()))throw new Error('Link unduh harus diawali https://');
+  $('save').disabled=true;
+  for(const g of shots)if(g.data){say('Mengunggah gambar…');const p=`img/ui-${Date.now()}.${g.data.type.split('/')[1].replace('jpeg','jpg')}`;
+    await put(p,b64(new Uint8Array(await g.data.arrayBuffer())));g.src=p;delete g.data}
+  text.forEach(k=>cfg[k]=$(k).value.trim());cfg.fiturGratis=lines($('fiturGratis').value);cfg.fiturVip=lines($('fiturVip').value);
+  cfg.fitur=lines($('fitur').value).map(l=>{const [ikon,judul,isi,v]=l.split('|').map(x=>x.trim());return{ikon,judul:judul||'',isi:isi||'',vip:/vip/i.test(v||'')}});
+  cfg.gambar=shots.map(g=>({src:g.src,ket:g.ket||''}));say('Menyimpan…');
+  const r=await put('config.json',b64(new TextEncoder().encode(JSON.stringify(cfg,null,2))),{sha});sha=r.content.sha;
+  say('✓ Tersimpan. Web berubah dalam 1–2 menit.')}catch(e){say('✗ '+e.message)}finally{$('save').disabled=false}};
+</script></body></html>
