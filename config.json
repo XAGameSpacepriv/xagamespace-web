@@ -1,0 +1,79 @@
+{
+  "versi": "4.3.0",
+  "linkUnduh": "https://simfile.co/d/gqrdy6W82apO",
+  "linkSaluran": "https://whatsapp.com/channel/0029Vb9oX42LikgFESrDLY1J",
+  "wa": "6285135834977",
+  "tiktok": "@XAGameSpace",
+  "linkVipFree": "",
+  "fiturGratis": [
+    "Boost CPU + RAM",
+    "Monitor Melayang",
+    "Crosshair & Filter",
+    "Jaringan & Clear RAM"
+  ],
+  "fiturVip": [
+    "Touch Licin",
+    "XA ENGINE V4",
+    "Thermal Cool V4",
+    "AI ULTIMATE & pilihan CPU",
+    "Render SkiaGL & MoltenGL",
+    "Composition, Thread, VSync GPU"
+  ],
+  "fitur": [
+    {
+      "ikon": "🔥",
+      "judul": "Boost CPU + RAM",
+      "isi": "Sekali ON, modul performa dan RAM dijalankan saat game dibuka. Notifikasi menampilkan persentase yang masuk.",
+      "vip": false
+    },
+    {
+      "ikon": "🚀",
+      "judul": "XA ENGINE V4",
+      "isi": "Setelan CPU, GPU, SurfaceFlinger, dan RAM untuk sesi bermain.",
+      "vip": true
+    },
+    {
+      "ikon": "👆",
+      "judul": "Touch Licin",
+      "isi": "Sentuhan dan geseran lebih licin, dengan atau tanpa ubah DPI.",
+      "vip": true
+    },
+    {
+      "ikon": "❄️",
+      "judul": "Thermal Cool V4",
+      "isi": "Membantu menjaga suhu saat bermain.",
+      "vip": true
+    },
+    {
+      "ikon": "🤖",
+      "judul": "AI ULTIMATE",
+      "isi": "Bantuan AI dan pilihan CPU.",
+      "vip": true
+    },
+    {
+      "ikon": "🎨",
+      "judul": "Render Grafik",
+      "isi": "Pilihan SkiaGL dan MoltenGL, Composition, Thread, VSync GPU.",
+      "vip": true
+    },
+    {
+      "ikon": "📊",
+      "judul": "Monitor Melayang",
+      "isi": "CPU, GPU, RAM, baterai, suhu, Hz, dan jam. Bisa digeser.",
+      "vip": false
+    },
+    {
+      "ikon": "🎯",
+      "judul": "Crosshair & Filter",
+      "isi": "Crosshair dan filter warna layar.",
+      "vip": false
+    },
+    {
+      "ikon": "📶",
+      "judul": "Jaringan & RAM",
+      "isi": "Optimal jaringan, Clear RAM, dan stop aplikasi.",
+      "vip": false
+    }
+  ],
+  "gambar": []
+}
