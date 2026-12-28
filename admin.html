@@ -1,22 +1,47 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Admin XaGameSpace</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#0a0f1f;color:#fff;max-width:640px;margin:0 auto;padding:18px}h1{color:#3ce6ff}label{display:block;margin-top:12px;font-size:14px;color:#c9dcff}
 input,textarea{width:100%;padding:11px;margin-top:4px;border-radius:10px;border:1px solid #3ce6ff55;background:#141a33;color:#fff;font:inherit}textarea{min-height:110px}
-button{margin:14px 8px 0 0;padding:12px 20px;border:0;border-radius:30px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff3d6e,#ff7a1a)}button:disabled{opacity:.4}fieldset{margin-top:18px;border:1px solid #3ce6ff33;border-radius:14px}.it{display:flex;gap:8px;align-items:center;margin-top:8px}.it img{width:90px;border-radius:6px}.it button{margin:0;padding:6px 12px}#st{margin-top:14px;white-space:pre-wrap;color:#ffd36b;position:sticky;bottom:0;background:#0a0f1f;padding:8px 0}</style></head><body>
+button{margin:14px 8px 0 0;padding:12px 20px;border:0;border-radius:30px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff3d6e,#ff7a1a)}button:disabled{opacity:.4}fieldset{margin-top:18px;border:1px solid #3ce6ff33;border-radius:14px}.it{display:flex;gap:8px;align-items:center;margin-top:8px}.it img{width:90px;border-radius:6px}.it button{margin:0;padding:6px 12px}.k{font-size:13px;color:#c9dcff}.m{border:1px solid #3ce6ff33;border-radius:12px;padding:8px;margin-top:10px}.m input{margin-top:6px}.m button{margin:8px 8px 0 0;padding:6px 14px}[hidden]{display:none!important}#st{margin-top:14px;white-space:pre-wrap;color:#ffd36b;position:sticky;bottom:0;background:#0a0f1f;padding:8px 0}</style></head><body>
 <h1>Admin XaGameSpace</h1>
-<fieldset><legend>Masuk GitHub</legend>
-<label>Pemilik repo (username)<input id="own" autocomplete="off"></label><label>Nama repo<input id="rep"></label><label>Branch<input id="br" value="main"></label>
-<label>Token GitHub (tidak disimpan)<input id="tk" type="password" autocomplete="off"></label><button id="load">Masuk & muat data</button></fieldset>
+<fieldset id="login"><legend>Masuk</legend>
+<div id="setup">
+<p class="k">Cukup sekali di HP ini. Token disimpan terenkripsi dengan kode kamu, tidak ikut masuk ke file web.</p>
+<label>Pemilik repo<input id="own" value="XAGameSpacepriv" autocomplete="off"></label><label>Nama repo<input id="rep" value="xagamespace-web"></label><label>Branch<input id="br" value="main"></label>
+<label>Token GitHub<input id="tk" type="password" autocomplete="off"></label></div>
+<label>Kode (6 angka)<input id="kode" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<button id="load">Masuk</button><button id="lupa" type="button" hidden>Ganti token</button></fieldset>
 <div id="form" hidden>
 <label>Versi<input id="versi"></label><label>Link unduh APK (https://)<input id="linkUnduh"></label><label>Link saluran WhatsApp<input id="linkSaluran"></label><label>Link tutorial download (https://)<input id="linkTutorial" placeholder="https://whatsapp.com/channel/0029Vb9oX42LikgFESrDLY1J/440"></label>
 <label>Nomor WA admin (62...)<input id="wa" inputmode="numeric"></label><label>Akun TikTok<input id="tiktok"></label><label>Link VIP Free (https://)<input id="linkVipFree"></label><label>Teks VIP Free<textarea id="teksVipFree"></textarea></label>
 <label>Fitur gratis (satu per baris)<textarea id="fiturGratis"></textarea></label><label>Fitur VIP (satu per baris)<textarea id="fiturVip"></textarea></label>
 <label>Penjelasan fitur: ikon | judul | penjelasan | VIP<textarea id="fitur" style="min-height:220px"></textarea></label>
+<fieldset><legend>Link download module</legend><div id="mm"></div>
+<button type="button" id="tambahMod">＋ Tambah link</button>
+<label>Tambah banyak sekaligus (per baris: nama | https://link | kategori | keterangan)<textarea id="massal"></textarea></label>
+<button type="button" id="pakaiMassal">Masukkan ke daftar</button></fieldset>
 <fieldset><legend>Screenshot aplikasi (yang pertama tampil paling atas)</legend><div id="gm"></div>
 <label>Tambah screenshot<input id="file" type="file" accept="image/png,image/jpeg,image/webp" multiple></label></fieldset>
 <button id="save">Simpan ke web</button></div><div id="st" role="status"></div>
 <script>
 const $=i=>document.getElementById(i),say=t=>$('st').textContent=t,text=['versi','linkUnduh','linkSaluran','linkTutorial','wa','tiktok','linkVipFree','teksVipFree'];
-let cfg={},sha='',shots=[];
+let cfg={},sha='',shots=[],mods=[];
+function paintMod(){$('mm').replaceChildren(...mods.map((m,i)=>{const d=document.createElement('div');d.className='m';
+  [['judul','Nama module'],['url','https://link'],['kategori','Kategori'],['ket','Keterangan (boleh kosong)']].forEach(([k,p])=>{const x=document.createElement('input');x.value=m[k]||'';x.placeholder=p;x.oninput=()=>m[k]=x.value.trim();d.append(x)});
+  const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;d.append(b)};
+  btn('↑ Naik',()=>{if(i){mods.splice(i-1,0,...mods.splice(i,1));paintMod()}});btn('✕ Hapus',()=>{mods.splice(i,1);paintMod()});return d}))}
+$('tambahMod').onclick=()=>{mods.push({judul:'',url:'',kategori:'',ket:''});paintMod();$('mm').lastChild.querySelector('input').focus()};
+$('pakaiMassal').onclick=()=>{const sisa=[];let n=0;for(const l of $('massal').value.split('\n').map(x=>x.trim()).filter(Boolean)){
+  const [judul,url,kategori,ket]=l.split('|').map(x=>x.trim());if(judul&&/^https:\/\/\S+$/.test(url||'')){mods.push({judul,url,kategori:kategori||'',ket:ket||''});n++}else sisa.push(l)}
+  $('massal').value=sisa.join('\n');paintMod();say(n+' link ditambahkan'+(sisa.length?', '+sisa.length+' baris formatnya salah':'')+'. Tekan Simpan ke web.')};
+// token dienkripsi di HP ini; kode tidak tersimpan di mana pun
+const KUNCI='xags_admin',enc=t=>new TextEncoder().encode(t);
+const unb=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function kunci(kode,salt){const k=await crypto.subtle.importKey('raw',enc(kode),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const simpanan=()=>{try{return JSON.parse(localStorage.getItem(KUNCI))}catch(e){return null}};
+function tampilLogin(){const ada=!!simpanan();$('setup').hidden=ada;$('lupa').hidden=!ada}
+$('lupa').onclick=()=>{if(confirm('Hapus token yang tersimpan di HP ini?')){localStorage.removeItem(KUNCI);tampilLogin()}};
+tampilLogin();
 const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode(...u8.subarray(i,i+32768));return btoa(s)};
 const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
 async function api(path,opt={}){
@@ -29,11 +54,25 @@ function paint(){$('gm').replaceChildren(...shots.map((g,i)=>{const d=document.c
   const im=document.createElement('img');im.src=g.data?URL.createObjectURL(g.data):g.src;
   const k=document.createElement('input');k.value=g.ket||'';k.placeholder='Keterangan';k.oninput=()=>g.ket=k.value;
   const x=document.createElement('button');x.textContent='✕';x.onclick=()=>{shots.splice(i,1);paint()};d.append(im,k,x);return d}))}
-$('load').onclick=async()=>{try{say('Memuat…');const f=await api('config.json');sha=f.sha;
+$('load').onclick=async()=>{try{
+  const kode=$('kode').value,s=simpanan();
+  if(!/^\d{6,}$/.test(kode))throw new Error('Kode minimal 6 angka');
+  say('Memuat…');
+  if(s){try{const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(s.iv)},await kunci(kode,unb(s.salt)),unb(s.data));
+      $('own').value=s.own;$('rep').value=s.rep;$('br').value=s.br;$('tk').value=new TextDecoder().decode(t)}
+    catch(e){s.salah=(s.salah||0)+1;if(s.salah>=5){localStorage.removeItem(KUNCI);tampilLogin();throw new Error('Kode salah 5 kali. Token di HP ini dihapus.')}
+      localStorage.setItem(KUNCI,JSON.stringify(s));throw new Error('Kode salah')}}
+  else if(!$('tk').value.trim())throw new Error('Tempel token GitHub dulu');
+  const f=await api('config.json');sha=f.sha;
   cfg=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
   text.forEach(k=>$(k).value=cfg[k]||'');$('fiturGratis').value=(cfg.fiturGratis||[]).join('\n');$('fiturVip').value=(cfg.fiturVip||[]).join('\n');
   $('fitur').value=(cfg.fitur||[]).map(f=>[f.ikon,f.judul,f.isi,f.vip?'VIP':''].join(' | ')).join('\n');
-  shots=(cfg.gambar||[]).map(g=>({...g}));paint();$('form').hidden=false;say('Data dimuat.')}catch(e){say('✗ '+e.message)}};
+  shots=(cfg.gambar||[]).map(g=>({...g}));paint();mods=(cfg.modules||[]).map(m=>({...m}));paintMod();
+  // simpan login hanya setelah token terbukti bisa dipakai
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await kunci(kode,salt),enc($('tk').value.trim())));
+  localStorage.setItem(KUNCI,JSON.stringify({own:$('own').value.trim(),rep:$('rep').value.trim(),br:$('br').value.trim(),salt:b64(salt),iv:b64(iv),data:b64(data)}));
+  $('kode').value='';$('login').hidden=true;$('form').hidden=false;say('Data dimuat.')}catch(e){say('✗ '+e.message)}};
 $('file').onchange=()=>{for(const f of $('file').files){if(f.size>900000){say('✗ '+f.name+' lebih dari 900 KB, kecilkan dulu');continue}shots.push({data:f,ket:''})}$('file').value='';paint()};
 $('save').onclick=async()=>{try{
   if(!/^https:\/\/\S+$/.test($('linkUnduh').value.trim()))throw new Error('Link unduh harus diawali https://');
@@ -42,7 +81,11 @@ $('save').onclick=async()=>{try{
     await put(p,b64(new Uint8Array(await g.data.arrayBuffer())));g.src=p;delete g.data}
   text.forEach(k=>cfg[k]=$(k).value.trim());cfg.fiturGratis=lines($('fiturGratis').value);cfg.fiturVip=lines($('fiturVip').value);
   cfg.fitur=lines($('fitur').value).map(l=>{const [ikon,judul,isi,v]=l.split('|').map(x=>x.trim());return{ikon,judul:judul||'',isi:isi||'',vip:/vip/i.test(v||'')}});
+  const bad=mods.find(m=>(m.judul||m.url)&&!(m.judul&&/^https:\/\/\S+$/.test(m.url||'')));
+  if(bad)throw new Error('Link module belum lengkap: '+(bad.judul||bad.url));
+  cfg.modules=mods.filter(m=>m.judul);
   cfg.gambar=shots.map(g=>({src:g.src,ket:g.ket||''}));say('Menyimpan…');
   const r=await put('config.json',b64(new TextEncoder().encode(JSON.stringify(cfg,null,2))),{sha});sha=r.content.sha;
   say('✓ Tersimpan. Web berubah dalam 1–2 menit.')}catch(e){say('✗ '+e.message)}finally{$('save').disabled=false}};
+$('kode').onkeydown=e=>{if(e.key==='Enter')$('load').click()};
 </script></body></html>

@@ -177,6 +177,13 @@ details[open]>:not(summary),.pk.buka .dalam{animation:muncul-klik .3s ease-out}
 @keyframes muncul-klik{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){details[open]>:not(summary),.pk.buka .dalam{animation:none}}
 button.btn{border:0;font-family:inherit;line-height:inherit;cursor:pointer}
+/* module */
+button.btn.alt{border:1px solid #3ce6ff88}
+#module{max-width:760px}#cari{width:100%;padding:12px 16px;margin-bottom:12px;border-radius:30px;border:1px solid #3ce6ff66;background:rgba(13,18,42,.85);color:#fff;font:inherit}
+#modlist details{padding:12px}#modlist summary{display:flex;justify-content:space-between}
+.ml{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #ffffff1a;margin-top:8px}
+.ml>div{flex:1;min-width:0;line-height:1.35;overflow-wrap:anywhere}.ml b{display:block;font-size:14px}.ml small{color:#b7c4e6;font-size:12px}
+.ml .btn{margin:0;padding:8px 16px;font-size:13px;flex:none}
 </style></head><body>
 <div class="latar" aria-hidden="true"><b>XAGAMESPACE</b><b>XAGAMESPACE</b><i></i><i></i><i></i><i></i></div>
 <main>
@@ -184,7 +191,8 @@ button.btn{border:0;font-family:inherit;line-height:inherit;cursor:pointer}
 <div class="split">
 <aside><div class="orbit"><svg viewBox="0 0 108 108" class="logo" role="img" aria-label="Logo XaGameSpace"><defs><linearGradient id="g0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#0A0F1F" stop-opacity="1.0"/><stop offset="1" stop-color="#2A0E4A" stop-opacity="1.0"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#g0)"/><path d="M54,16 A38,38 0 1,1 53.9,16" fill="#000000" fill-opacity="0.0" stroke="#4FD8FF" stroke-opacity="1.0" stroke-width="4"/><path d="M38,38 L70,70 M70,38 L38,70" fill="#000000" fill-opacity="0.0" stroke="#FFFFFF" stroke-opacity="1.0" stroke-width="10" stroke-linecap="round"/><path d="M54,8 A4,4 0 1,1 53.9,8 Z" fill="#B04CFF" fill-opacity="1.0"/></svg></div><h1 class="ttl">XaGame<span>Space</span></h1>
 <div class="info"><span class="pill"><i class="dot"></i>Versi <span id="ver">4.3.0</span></span>
-<button type="button" class="btn" id="keUnduh">⬇ Unduh</button></div></aside>
+<button type="button" class="btn" id="keUnduh">⬇ Unduh</button>
+<button type="button" class="btn alt" id="keModule">🧩 Module</button></div></aside>
 </div></section>
 <section id="fitur"><h2>Fitur</h2><div class="grid"><details class="f fx"><summary><span class="ic">🔥</span><span class="n">Boost CPU + RAM</span></summary><p>Sekali ON, modul performa dan RAM dijalankan saat game dibuka. Notifikasi menampilkan persentase yang masuk.</p></details><details class="f fx"><summary><span class="ic">🚀</span><span class="n">XA ENGINE V4</span><b class=vip>VIP</b></summary><p>Setelan CPU, GPU, SurfaceFlinger, dan RAM untuk sesi bermain.</p></details><details class="f fx"><summary><span class="ic">👆</span><span class="n">Touch Licin</span><b class=vip>VIP</b></summary><p>Sentuhan dan geseran lebih licin, dengan atau tanpa ubah DPI.</p></details><details class="f fx"><summary><span class="ic">❄️</span><span class="n">Thermal Cool V4</span><b class=vip>VIP</b></summary><p>Membantu menjaga suhu saat bermain.</p></details><details class="f fx"><summary><span class="ic">🤖</span><span class="n">AI ULTIMATE</span><b class=vip>VIP</b></summary><p>Bantuan AI dan pilihan CPU.</p></details><details class="f fx"><summary><span class="ic">🎨</span><span class="n">Render Grafik</span><b class=vip>VIP</b></summary><p>Pilihan SkiaGL dan MoltenGL, Composition, Thread, VSync GPU.</p></details><details class="f fx"><summary><span class="ic">📊</span><span class="n">Monitor Melayang</span></summary><p>CPU, GPU, RAM, baterai, suhu, Hz, dan jam. Bisa digeser.</p></details><details class="f fx"><summary><span class="ic">🎯</span><span class="n">Crosshair & Filter</span></summary><p>Crosshair dan filter warna layar.</p></details><details class="f fx"><summary><span class="ic">📶</span><span class="n">Jaringan & RAM</span></summary><p>Optimal jaringan, Clear RAM, dan stop aplikasi.</p></details></div><small class="hint">Ketuk fitur untuk penjelasan</small></section>
 <section id="vipfree" class="reveal"><h2>🎁 VIP Free</h2><div class="card price"><p id="teksfree" style="white-space:pre-line">Buka link di bawah untuk mengambil VIP gratis.</p><a class="btn mag" id="free" target="_blank" rel="noopener" hidden>Buka link VIP Free</a><p class="s" id="nofree">Link belum tersedia.</p></div></section>
@@ -198,6 +206,9 @@ button.btn{border:0;font-family:inherit;line-height:inherit;cursor:pointer}
 <details><summary>Harus root?</summary><p>Tidak harus. Shizuku bisa dipakai, tetapi sebagian fitur hanya jalan dengan Root.</p></details>
 <details><summary>Apakah FPS pasti naik?</summary><p>Tidak dijamin. Hasil tergantung HP, sistem, dan game.</p></details>
 <details><summary>DPI tidak kembali setelah main?</summary><p>Matikan Touch Licin atau pakai Reset sebelum menghapus aplikasi.</p></details></section>
+<section id="module"><h2>🧩 Download Module</h2>
+<input id="cari" type="search" placeholder="Cari module…" aria-label="Cari module" hidden>
+<div id="modlist"></div><p class="s tengah" id="modkosong">Link module belum tersedia.</p></section>
 </main>
 <footer>WA 0851-3583-4977 · TikTok @XAGameSpace</footer>
 <button id="top" aria-label="Kembali ke atas">↑</button>
@@ -212,6 +223,9 @@ requestAnimationFrame(langkah);
 // cadangan bila animasi ditahan
 setTimeout(function(){if(Math.abs(r.scrollTop-tujuan)>40)d.scrollIntoView({block:'center'});r.style.scrollBehavior=''},800);
 d.classList.remove('tandai');void d.offsetWidth;d.classList.add('tandai')});
+// tombol Module: gulir ke daftar link di bawah
+document.getElementById('keModule').addEventListener('click',function(){
+document.getElementById('module').scrollIntoView({behavior:'smooth',block:'start'})});
 </script>
 <script>
 (async()=>{
@@ -230,7 +244,16 @@ if(c.fiturVip){{const row=(n,g,h)=>{const tr=el('tr');[n,g,h].forEach(x=>tr.appe
 q('.vipbox table').replaceChildren(row('Fitur','Gratis','👑 VIP'),...(c.fiturGratis||[]).map(n=>row(n,'✅','✅')),...c.fiturVip.map(n=>row(n,'—','✅')))}}
 const g=(c.gambar||[]).filter(x=>/^(img\/[\w.-]+|https:\/\/\S+)$/.test(x.src));
 q('#gal').replaceChildren(...g.map(x=>{const f=el('figure','fx'),i=el('img');i.src=x.src;i.alt=x.ket||'Tampilan XaGameSpace';i.loading='lazy';f.append(i,el('figcaption','',x.ket));return f}));
-q('#tampilan').hidden=!g.length}}catch(e){}
+q('#tampilan').hidden=!g.length;
+// daftar module, dikelompokkan per kategori
+const mods=(c.modules||[]).filter(m=>m&&m.judul&&https(m.url)),grup={};
+mods.forEach(m=>(grup[m.kategori||'Module']=grup[m.kategori||'Module']||[]).push(m));
+q('#modlist').replaceChildren(...Object.entries(grup).map(([k,l],i)=>{const d=el('details'),sm=el('summary');d.open=!i;sm.append(el('span','',k),el('small','',l.length+' link'));d.append(sm,...l.map(m=>{const r=el('div','ml'),t=el('div'),a=el('a','btn','⬇ Unduh');t.append(el('b','',m.judul));if(m.ket)t.append(el('small','',m.ket));a.href=m.url;a.target='_blank';a.rel='noopener';r.append(t,a);return r}));return d}));
+q('#modkosong').hidden=mods.length>0;q('#cari').hidden=mods.length<6;
+q('#cari').oninput=e=>{const t=e.target.value.trim().toLowerCase();let ada=0;
+document.querySelectorAll('#modlist details').forEach(d=>{let n=0;d.querySelectorAll('.ml').forEach(r=>{const cocok=(d.querySelector('summary span').textContent+' '+r.firstChild.textContent).toLowerCase().includes(t);r.hidden=!cocok;if(cocok)n++});d.hidden=!n;if(t&&n)d.open=true;ada+=n});
+q('#modkosong').textContent=ada?'Link module belum tersedia.':'Module tidak ditemukan.';q('#modkosong').hidden=ada>0}}}catch(e){}
+if(location.hash==='#module')setTimeout(()=>document.getElementById('module').scrollIntoView(),100);
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // smooth scrolling
